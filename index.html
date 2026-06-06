@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grab Custom Colors Bookmarklet Builder</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #111827;
+      --panel-2: #0f172a;
+      --line: #334155;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-2: #1d4ed8;
+      --danger: #7f1d1d;
+      --ok: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 44%, #020617 100%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: rgba(17, 24, 39, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 78ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 560px;
+      resize: vertical;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 14px;
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    textarea:focus {
+      border-color: rgba(96, 165, 250, 0.8);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button, .bookmarklet-link {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary {
+      background: linear-gradient(180deg, #3b82f6, var(--accent));
+      color: white;
+    }
+
+    .primary:hover { filter: brightness(1.05); }
+
+    .ghost {
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .ghost:hover { background: rgba(255,255,255,.11); }
+
+    .bookmarklet-link {
+      background: rgba(22, 163, 74, 0.14);
+      color: #bbf7d0;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+
+    .bookmarklet-link:hover { background: rgba(22, 163, 74, 0.2); }
+
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .note {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    code.inline {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 2px 6px;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Grab Custom Colors Bookmarklet Builder</h1>
+      <p>
+        Copy the code, or drag/open the bookmarklet link to save it as a bookmark.
+        This page keeps the code in one place so you can edit and reuse it quickly.
+      </p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Bookmarklet Code</h2>
+        <div class="meta">Edit the code below if needed, then copy it or use the bookmarklet link.</div>
+        <textarea id="code">javascript:(function(){var id='gvrsliders';var old=document.getElementById(id);if(old){old.remove();return}var u;try{u=JSON.parse(localStorage.user)}catch(e){alert('Log in first');return}var a=u&&u.user&&u.user.info&&u.user.info.active_customizations;if(!a){alert('No customizations found');return}function v(x){x=+x||0;return Math.max(0,Math.min(255,x))}function c(arr){return'rgba('+v(arr[0])+','+v(arr[1])+','+v(arr[2])+',1)'}function to255(x){return Math.round(Math.max(.021,Math.min(1,+x||0))*255)}function to01(n){return Math.max(.021,Math.min(1,(+n||0)/255))}function cur(x,fb){return x&&x.color&&x.color.length===3?[to255(x.color[0]),to255(x.color[1]),to255(x.color[2])]:fb}var p=cur(a.player_color_primary,[255,0,0]),s=cur(a.player_color_secondary,[0,0,255]);var d=document.createElement('div');d.id=id;d.style='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-family:sans-serif;pointer-events:auto';d.innerHTML='<div style="width:min(420px,calc(100vw - 24px));max-height:90vh;overflow:auto;background:#111827;color:#fff;border:1px solid #374151;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:20px;font-weight:700">Grab Custom Colors</div><button id="x" style="width:34px;height:34px;border:0;border-radius:10px;background:#374151;color:#fff;font-size:20px">×</button></div><div style="font-size:12px;color:#9ca3af;margin-bottom:12px">Move the sliders, then press Save.</div><div style="margin-bottom:12px;font-weight:700">Primary</div><input id="pr" type="range" min="0" max="255" value="'+p[0]+'" style="width:100%"><input id="pg" type="range" min="0" max="255" value="'+p[1]+'" style="width:100%"><input id="pb" type="range" min="0" max="255" value="'+p[2]+'" style="width:100%"><div id="pp" style="height:28px;border-radius:8px;margin:8px 0 14px;background:rgb('+p[0]+','+p[1]+','+p[2]+')"></div><div style="margin-bottom:12px;font-weight:700">Secondary</div><input id="sr" type="range" min="0" max="255" value="'+s[0]+'" style="width:100%"><input id="sg" type="range" min="0" max="255" value="'+s[1]+'" style="width:100%"><input id="sb" type="range" min="0" max="255" value="'+s[2]+'" style="width:100%"><div id="sp" style="height:28px;border-radius:8px;margin:8px 0 14px;background:rgb('+s[0]+','+s[1]+','+s[2]+')"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cl" style="padding:10px 14px;border:0;border-radius:10px;background:#374151;color:#fff">Close</button><button id="sv" style="padding:10px 14px;border:0;border-radius:10px;background:#2563eb;color:#fff">Save</button></div></div>';document.body.appendChild(d);var pr=d.querySelector('#pr'),pg=d.querySelector('#pg'),pb=d.querySelector('#pb'),sr=d.querySelector('#sr'),sg=d.querySelector('#sg'),sb=d.querySelector('#sb'),pp=d.querySelector('#pp'),sp=d.querySelector('#sp');function up(){pp.style.background='rgb('+pr.value+','+pg.value+','+pb.value+')';sp.style.background='rgb('+sr.value+','+sg.value+','+sb.value+')'}pr.oninput=pg.oninput=pb.oninput=sr.oninput=sg.oninput=sb.oninput=up;up();function kill(){d.remove()}d.querySelector('#x').onclick=kill;d.querySelector('#cl').onclick=kill;d.querySelector('#sv').onclick=function(){var A=u.user.info.active_customizations;A.player_color_primary.color=[to01(pr.value),to01(pg.value),to01(pb.value)];A.player_color_secondary.color=[to01(sr.value),to01(sg.value),to01(sb.value)];fetch('https://api.slin.dev/grab/v1/set_active_customizations?access_token='+encodeURIComponent(u.user.access_token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(A)}).then(function(r){alert(r.ok?'Saved!':'Failed: '+r.status)}).catch(function(){alert('Error saving colors')})}})();</textarea>
+        <div class="buttons">
+          <button class="primary" id="copyCode">Copy Code</button>
+          <a class="bookmarklet-link" id="bookmarklet" href="#">Bookmarklet Link</a>
+        </div>
+        <div class="status" id="status"></div>
+      </section>
+
+      <aside class="panel">
+        <section class="card">
+          <h2>How to use</h2>
+          <div class="note">
+            1. Click <code class="inline">Copy Code</code> to copy the bookmarklet.
+            <br><br>
+            2. Or use the green <code class="inline">Bookmarklet Link</code> and add it to bookmarks.
+            <br><br>
+            3. Run it on the page where your Grab session data is already available.
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Tip</h2>
+          <div class="note">
+            If your browser truncates long bookmark URLs, copy the code into a bookmark by editing the bookmark URL field directly.
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const code = document.getElementById('code');
+    const status = document.getElementById('status');
+    const copyCode = document.getElementById('copyCode');
+    const bookmarklet = document.getElementById('bookmarklet');
+
+    function updateBookmarklet() {
+      // The link uses the exact code currently in the textarea.
+      bookmarklet.href = code.value.trim();
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied to clipboard.';
+      } catch (e) {
+        code.focus();
+        code.select();
+        document.execCommand('copy');
+        status.textContent = 'Copied to clipboard.';
+      }
+    }
+
+    code.addEventListener('input', updateBookmarklet);
+    copyCode.addEventListener('click', function () {
+      copyText(code.value.trim());
+    });
+
+    bookmarklet.addEventListener('click', function (e) {
+      // Let it behave like a bookmarklet link if tapped; for safety, the visible label also makes it obvious.
+      status.textContent = 'Bookmarklet link ready. Add it to bookmarks if needed.';
+    });
+
+    updateBookmarklet();
+  </script>
+</body>
+</html>
